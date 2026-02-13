@@ -1,0 +1,59 @@
+
+
+<?php
+
+<?php
+echo password_hash("adminuser123", PASSWORD_DEFAULT);
+
+ 
+
+
+
+
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    employee_id VARCHAR(50) NOT NULL UNIQUE,
+    gender ENUM('male','female','other') NOT NULL,
+    department VARCHAR(100) NOT NULL,
+    position VARCHAR(100) NOT NULL,
+    profile_image VARCHAR(255) DEFAULT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+<?php 
+CREATE TABLE admins (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('super_admin','admin') DEFAULT 'admin',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+?>
+
+<?php
+
+<?php
+echo password_hash("adminuser123", PASSWORD_DEFAULT);
+
+ 
+INSERT INTO admins (full_name, email, password, role)
+VALUES (
+    'HR Administrator',
+    'hr@ul.edu.lr',
+    '$2y$10$rObJLHRiBQ3Zq97T1ucocO0ZelwfjM0TSmyKSi2jZ3.RvsaoPUZiy',
+    'super_admin'
+);
+?>
+
+ALTER TABLE employees 
+ADD status ENUM('Active','Pending','Suspended') 
+DEFAULT 'Active' 
+AFTER password;
+
+

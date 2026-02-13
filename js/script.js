@@ -142,33 +142,39 @@ document.addEventListener('DOMContentLoaded', () => {
         const sidebar = adminPanel.querySelector('.admin-sidebar');
 
         // --- Sidebar Navigation ---
-        sidebarLinks.forEach(link => {
-            link.addEventListener('click', (event) => {
-                event.preventDefault(); // Prevent default anchor behavior
+       // --- Sidebar Navigation (EVENT DELEGATION FIX) ---
+adminPanel.addEventListener('click', function(event){
 
-                const targetId = link.getAttribute('href').substring(1); // Get ID like 'dashboard-content'
-                const targetSection = document.getElementById(targetId);
+const link = event.target.closest('.sidebar-nav .nav-link:not(.logout-link)');
+if(!link) return;
 
-                // Deactivate all links and sections
-                sidebarLinks.forEach(l => l.classList.remove('active'));
-                contentSections.forEach(section => {
-                    section.classList.remove('active');
-                    section.style.display = 'none'; // Hide section
-                });
+event.preventDefault();
 
-                // Activate clicked link and target section
-                link.classList.add('active');
-                if (targetSection) {
-                    targetSection.classList.add('active');
-                    targetSection.style.display = 'block'; // Show section
-                }
+const targetId = link.getAttribute('href').substring(1);
+const targetSection = document.getElementById(targetId);
 
-                 // Close sidebar on mobile after clicking a link
-                 if (window.innerWidth <= 768 && sidebar.classList.contains('open')) {
-                     sidebar.classList.remove('open');
-                 }
-            });
-        });
+// deactivate all
+sidebarLinks.forEach(l => l.classList.remove('active'));
+contentSections.forEach(section=>{
+section.classList.remove('active');
+section.style.display='none';
+});
+
+// activate clicked
+link.classList.add('active');
+
+if(targetSection){
+targetSection.classList.add('active');
+targetSection.style.display='block';
+}
+
+// close sidebar mobile
+
+sidebar.classList.remove('open');
+
+
+});
+
 
         // --- Responsive Sidebar Toggle ---
         if (menuToggle && sidebar) {
